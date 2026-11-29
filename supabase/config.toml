@@ -1,0 +1,21 @@
+project_id = "kitap-app"
+
+[auth]
+site_url = "kitapapp://"
+additional_redirect_urls = ["kitapapp://auth/callback", "exp://*", "http://localhost:8081/*"]
+
+[auth.external.google]
+enabled = true
+client_id = "env(GOOGLE_CLIENT_ID)"
+secret = "env(GOOGLE_CLIENT_SECRET)"
+skip_nonce_check = false
+
+# Bu iki fonksiyon kendi gizli anahtarıyla korunuyor (Supabase oturumu yok)
+[functions.birthday-emails]
+verify_jwt = false
+
+[functions.revenuecat-webhook]
+verify_jwt = false
+
+[functions.delete-account]
+verify_jwt = true

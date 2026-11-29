@@ -1,0 +1,91 @@
+// Keşfet: arama + okuma dili + kategori
+import { router } from 'expo-router';
+import React, { useState } from 'react';
+import { ScrollView, Text, TextInput, View, useWindowDimensions } from 'react-native';
+import { BookCover } from '@/components/BookCover';
+import { Chip, Icon, Screen, T } from '@/components/ui';
+import { adultBooks, bookTitle, CATEGORY_IDS, type CategoryId, type Lang, LANGS, ownLangFirst } from '@/data/books';
+import { catKey, useT } from '@/i18n';
+import { useApp } from '@/store';
+import { colors, fonts } from '@/theme';
+
+const norm = (s: string) => s.toLocaleLowerCase('tr').normalize('NFD').replace(/[̀-ͯ]/g, '');
+
+export default function Explore() {
+  const t = useT();
+  const uiLang = useApp((s) => s.uiLang);
+  const [q, setQ] = useState('');
+  const [lang, setLang] = useState<Lang | 'all'>('all');
+  const [cat, setCat] = useState<CategoryId | 'all'>('all');
+  const { width } = useWindowDimensions();
+  const contentW = Math.min(width, 760) - 40;
+  const cols = contentW > 600 ? 5 : contentW > 420 ? 4 : 3;
+  const gap = 14;
+  const coverW = (contentW - gap * (cols - 1)) / cols;
+  const shownLang: Lang = lang === 'all' ? uiLang : lang;
+
+  const results = ownLangFirst(adultBooks, uiLang).filter((b) => {
+    if (lang !== 'all' && !b.editions[lang]) return false;
+    if (cat !== 'all' && !b.categories.includes(cat)) return false;
+    if (!q.trim()) return true;
+    // her dildeki başlıkta ve yazarda arar
+    const hay = norm([b.author, ...Object.values(b.editions).map((e) => e?.title ?? '')].join(' '));
+    return hay.includes(norm(q.trim().slice(0, 60)));
+  });
+
+  return (
+    <Screen>
+      <T v="title" style={{ marginTop: 12 }}>
+        {t('explore.title')}
+      </T>
+      <View style={{ marginTop: 16, flexDirection: 'row', alignItems: 'center', gap: 10, height: 50, borderRadius: 16, backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.border, paddingHorizontal: 14 }}>
+        <Icon name="search" size={18} color={colors.textMuted} />
+        <TextInput
+          value={q}
+          onChangeText={setQ}
+          maxLength={60}
+          placeholder={t('explore.search')}
+          placeholderTextColor={colors.textMuted}
+          accessibilityLabel={t('explore.search')}
+          style={{ flex: 1, color: colors.text, fontFamily: fonts.body, fontSize: 15, height: '100%' }}
+        />
+      </View>
+
+      <T v="label" style={{ marginTop: 20, marginBottom: 10 }}>
+        {t('explore.lang')}
+      </T>
+      <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{ marginHorizontal: -20 }} contentContainerStyle={{ gap: 8, paddingHorizontal: 20 }}>
+        <Chip label={t('common.any')} active={lang === 'all'} onPress={() => setLang('all')} />
+        {LANGS.map((l) => (
+          <Chip key={l.id} label={l.label} active={lang === l.id} onPress={() => setLang(l.id)} />
+        ))}
+      </ScrollView>
+
+      <T v="label" style={{ marginTop: 18, marginBottom: 10 }}>
+        {t('explore.category')}
+      </T>
+      <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{ marginHorizontal: -20 }} contentContainerStyle={{ gap: 8, paddingHorizontal: 20 }}>
+        <Chip label={t('common.any')} active={cat === 'all'} onPress={() => setCat('all')} />
+        {CATEGORY_IDS.filter((c) => c !== 'cocuk').map((c) => (
+          <Chip key={c} label={t(catKey(c))} active={cat === c} onPress={() => setCat(c)} />
+        ))}
+      </ScrollView>
+
+      <View style={{ marginTop: 22, flexDirection: 'row', flexWrap: 'wrap', gap }}>
+        {results.map((b) => (
+          <View key={b.id} style={{ width: coverW, gap: 6 }}>
+            <BookCover book={b} width={coverW} title={bookTitle(b, shownLang)} onPress={() => router.push(`/book/${b.id}?lang=${shownLang}`)} />
+            <Text numberOfLines={1} style={{ fontFamily: fonts.bodyMedium, fontSize: 12, color: colors.text }}>
+              {bookTitle(b, shownLang)}
+            </Text>
+          </View>
+        ))}
+      </View>
+      {results.length === 0 && (
+        <T v="muted" style={{ marginTop: 30, textAlign: 'center' }}>
+          {t('explore.empty')}
+        </T>
+      )}
+    </Screen>
+  );
+}

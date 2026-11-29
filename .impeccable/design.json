@@ -1,0 +1,946 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-05T17:16:41.892Z",
+  "title": "Design System: Fısıltı",
+  "extensions": {
+    "colorMeta": {
+      "closed-door": {
+        "role": "neutral",
+        "displayName": "Kapalı Kapı",
+        "canonical": "#1A0D0D",
+        "tonalRamp": [
+          "#0E0A0A",
+          "#2D2222",
+          "#4D3D3D",
+          "#6E5C5C",
+          "#907D7D",
+          "#B2A0A0",
+          "#D1C6C6",
+          "#F1EDED"
+        ]
+      },
+      "threshold-dark": {
+        "role": "neutral",
+        "displayName": "Eşik Karanlığı",
+        "canonical": "#120808",
+        "tonalRamp": [
+          "#0E0A0A",
+          "#2B2322",
+          "#4B3E3E",
+          "#6B5D5D",
+          "#8D7E7E",
+          "#B0A1A1",
+          "#D0C7C6",
+          "#F0EEED"
+        ]
+      },
+      "abyss": {
+        "role": "neutral",
+        "displayName": "Dipsiz Karanlık",
+        "canonical": "#0E0707",
+        "tonalRamp": [
+          "#0D0A0A",
+          "#2A2323",
+          "#493F3F",
+          "#695E5E",
+          "#8A7F7F",
+          "#ADA2A2",
+          "#CEC7C7",
+          "#F0EEEE"
+        ]
+      },
+      "threshold-light": {
+        "role": "neutral",
+        "displayName": "Aralık Işığı",
+        "canonical": "#3A2410",
+        "tonalRamp": [
+          "#100A05",
+          "#312114",
+          "#543C28",
+          "#755B46",
+          "#977C66",
+          "#B99F8A",
+          "#D6C6B9",
+          "#F2EDE9"
+        ]
+      },
+      "low-panel": {
+        "role": "neutral",
+        "displayName": "Alçak Panel",
+        "canonical": "#221111",
+        "tonalRamp": [
+          "#0F0A09",
+          "#2E2121",
+          "#503C3C",
+          "#715B5A",
+          "#937C7B",
+          "#B59F9E",
+          "#D3C5C5",
+          "#F2EDED"
+        ]
+      },
+      "door-panel": {
+        "role": "neutral",
+        "displayName": "Kapı Paneli",
+        "canonical": "#2B1515",
+        "tonalRamp": [
+          "#100909",
+          "#312020",
+          "#543A3A",
+          "#755959",
+          "#977A79",
+          "#B99D9C",
+          "#D6C4C4",
+          "#F2EDED"
+        ]
+      },
+      "raised-panel": {
+        "role": "neutral",
+        "displayName": "Yükseltilmiş Panel",
+        "canonical": "#3A1C1C",
+        "tonalRamp": [
+          "#110908",
+          "#341E1E",
+          "#593837",
+          "#7A5756",
+          "#9D7776",
+          "#BF9B99",
+          "#DAC3C2",
+          "#F4ECEC"
+        ]
+      },
+      "door-edge": {
+        "role": "neutral",
+        "displayName": "Kapı Kenarı",
+        "canonical": "#4A2525",
+        "tonalRamp": [
+          "#120808",
+          "#361D1D",
+          "#5C3635",
+          "#7E5454",
+          "#A17574",
+          "#C49997",
+          "#DDC2C1",
+          "#F5ECEC"
+        ]
+      },
+      "door-edge-subtle": {
+        "role": "neutral",
+        "displayName": "Silik Kapı Kenarı",
+        "canonical": "#2E1A1A",
+        "tonalRamp": [
+          "#0F0909",
+          "#2F2120",
+          "#523B3B",
+          "#735A5A",
+          "#957B7A",
+          "#B79E9D",
+          "#D4C5C4",
+          "#F2EDED"
+        ]
+      },
+      "door-edge-strong": {
+        "role": "neutral",
+        "displayName": "Belirgin Kapı Kenarı",
+        "canonical": "#5A3333",
+        "tonalRamp": [
+          "#120808",
+          "#361D1D",
+          "#5D3535",
+          "#7E5454",
+          "#A27574",
+          "#C49897",
+          "#DDC2C1",
+          "#F5ECEC"
+        ]
+      },
+      "wine-deep": {
+        "role": "neutral",
+        "displayName": "Aralık Bordosu",
+        "canonical": "#4A1C1C",
+        "tonalRamp": [
+          "#140707",
+          "#3A1A1A",
+          "#623230",
+          "#85514F",
+          "#A9726F",
+          "#CB9592",
+          "#E1C0BE",
+          "#F6ECEB"
+        ]
+      },
+      "paper-light": {
+        "role": "neutral",
+        "displayName": "Kağıt Işığı",
+        "canonical": "#F3E3D3",
+        "tonalRamp": [
+          "#0E0A07",
+          "#2C231B",
+          "#4C3F32",
+          "#6C5F51",
+          "#8E8071",
+          "#B0A294",
+          "#D0C7BF",
+          "#F1EEEB"
+        ]
+      },
+      "warm-ink": {
+        "role": "neutral",
+        "displayName": "Sıcak Mürekkep",
+        "canonical": "#D9A98C",
+        "tonalRamp": [
+          "#130804",
+          "#381E0C",
+          "#5F371C",
+          "#81563B",
+          "#A4775B",
+          "#C69A80",
+          "#DEC3B3",
+          "#F5EDE7"
+        ]
+      },
+      "faded-ink": {
+        "role": "neutral",
+        "displayName": "Solmuş Mürekkep",
+        "canonical": "#B58E7A",
+        "tonalRamp": [
+          "#120905",
+          "#351F13",
+          "#5A3927",
+          "#7C5845",
+          "#9F7965",
+          "#C19C89",
+          "#DBC4B8",
+          "#F4EDE9"
+        ]
+      },
+      "keyhole-light": {
+        "role": "primary",
+        "displayName": "Anahtar Işığı",
+        "canonical": "#F0A35E",
+        "tonalRamp": [
+          "#170600",
+          "#3A1C00",
+          "#623501",
+          "#8E4F03",
+          "#B76E24",
+          "#D99354",
+          "#EBC09C",
+          "#F9ECE1"
+        ]
+      },
+      "keyhole-ink": {
+        "role": "primary",
+        "displayName": "Işığın Gölgesi",
+        "canonical": "#1A1208",
+        "tonalRamp": [
+          "#0D0B08",
+          "#2A241C",
+          "#4A4035",
+          "#6A5F53",
+          "#8B8074",
+          "#AEA397",
+          "#CEC8C0",
+          "#F0EEEC"
+        ]
+      },
+      "keyhole-surface": {
+        "role": "primary",
+        "displayName": "Işık Yüzeyi",
+        "canonical": "#2E1A14",
+        "tonalRamp": [
+          "#100A08",
+          "#30211D",
+          "#523C35",
+          "#735B53",
+          "#957C74",
+          "#B89F97",
+          "#D5C5C1",
+          "#F2EDEC"
+        ]
+      },
+      "sage-success": {
+        "role": "tertiary",
+        "displayName": "Adaçayı",
+        "canonical": "#7FB7A4",
+        "tonalRamp": [
+          "#030E0A",
+          "#062C22",
+          "#134D3D",
+          "#376D5C",
+          "#588F7D",
+          "#7EB2A0",
+          "#B3D1C6",
+          "#E8F1ED"
+        ]
+      },
+      "ember-danger": {
+        "role": "tertiary",
+        "displayName": "Köz",
+        "canonical": "#E8857A",
+        "tonalRamp": [
+          "#190403",
+          "#470D0A",
+          "#761D1A",
+          "#9B4039",
+          "#C16259",
+          "#E4887D",
+          "#F2B9B1",
+          "#FCEAE7"
+        ]
+      },
+      "reader-day-bg": {
+        "role": "reader",
+        "displayName": "reader-day-bg",
+        "canonical": "#FBFAF7",
+        "tonalRamp": [
+          "#0B0B0A",
+          "#252523",
+          "#434240",
+          "#62615F",
+          "#838280",
+          "#A6A5A2",
+          "#C9C9C7",
+          "#EEEEEE"
+        ]
+      },
+      "reader-day-fg": {
+        "role": "reader",
+        "displayName": "reader-day-fg",
+        "canonical": "#1E1B16",
+        "tonalRamp": [
+          "#0C0B0A",
+          "#272521",
+          "#45413C",
+          "#64615B",
+          "#86827B",
+          "#A8A49E",
+          "#CBC9C5",
+          "#EFEEED"
+        ]
+      },
+      "reader-day-muted": {
+        "role": "reader",
+        "displayName": "reader-day-muted",
+        "canonical": "#6B655B",
+        "tonalRamp": [
+          "#0C0B09",
+          "#28251E",
+          "#474138",
+          "#666056",
+          "#888177",
+          "#AAA49A",
+          "#CCC9C2",
+          "#EFEEEC"
+        ]
+      },
+      "reader-day-chip": {
+        "role": "reader",
+        "displayName": "reader-day-chip",
+        "canonical": "#EFECE6",
+        "tonalRamp": [
+          "#0C0B0A",
+          "#262522",
+          "#44423D",
+          "#63615C",
+          "#85827D",
+          "#A7A59F",
+          "#CAC9C6",
+          "#EFEEED"
+        ]
+      },
+      "reader-day-highlight": {
+        "role": "reader",
+        "displayName": "reader-day-highlight",
+        "canonical": "#F6DFB8",
+        "tonalRamp": [
+          "#0F0A03",
+          "#2F230C",
+          "#523F1C",
+          "#725E3B",
+          "#947F5B",
+          "#B6A280",
+          "#D4C8B3",
+          "#F2EEE7"
+        ]
+      },
+      "reader-day-accent": {
+        "role": "reader",
+        "displayName": "reader-day-accent",
+        "canonical": "#B4622A",
+        "tonalRamp": [
+          "#180500",
+          "#3E1900",
+          "#692F00",
+          "#974803",
+          "#BC6A33",
+          "#DF8F5E",
+          "#EFBDA0",
+          "#FBEBE2"
+        ]
+      },
+      "reader-sepia-bg": {
+        "role": "reader",
+        "displayName": "reader-sepia-bg",
+        "canonical": "#F3E9D6",
+        "tonalRamp": [
+          "#0D0B07",
+          "#2A241A",
+          "#494131",
+          "#696050",
+          "#8A8170",
+          "#ADA493",
+          "#CEC8BE",
+          "#F0EEEB"
+        ]
+      },
+      "reader-sepia-fg": {
+        "role": "reader",
+        "displayName": "reader-sepia-fg",
+        "canonical": "#3B2A17",
+        "tonalRamp": [
+          "#0F0A06",
+          "#2E2316",
+          "#503E2B",
+          "#715D49",
+          "#937E69",
+          "#B5A18D",
+          "#D3C7BA",
+          "#F1EEEA"
+        ]
+      },
+      "reader-sepia-muted": {
+        "role": "reader",
+        "displayName": "reader-sepia-muted",
+        "canonical": "#76603F",
+        "tonalRamp": [
+          "#100A04",
+          "#30220D",
+          "#533E1D",
+          "#735D3C",
+          "#957E5C",
+          "#B8A181",
+          "#D5C7B4",
+          "#F2EEE8"
+        ]
+      },
+      "reader-sepia-chip": {
+        "role": "reader",
+        "displayName": "reader-sepia-chip",
+        "canonical": "#E8DCC3",
+        "tonalRamp": [
+          "#0D0B06",
+          "#2B2417",
+          "#4B412C",
+          "#6A604A",
+          "#8C816A",
+          "#AFA48E",
+          "#CFC8BB",
+          "#F0EEEA"
+        ]
+      },
+      "reader-sepia-highlight": {
+        "role": "reader",
+        "displayName": "reader-sepia-highlight",
+        "canonical": "#EBCB93",
+        "tonalRamp": [
+          "#110A01",
+          "#332200",
+          "#573D00",
+          "#795C25",
+          "#9B7D47",
+          "#BDA16E",
+          "#D8C7A9",
+          "#F3EEE5"
+        ]
+      },
+      "reader-sepia-accent": {
+        "role": "reader",
+        "displayName": "reader-sepia-accent",
+        "canonical": "#A4561F",
+        "tonalRamp": [
+          "#180600",
+          "#3E1900",
+          "#692F00",
+          "#96490C",
+          "#BB6B36",
+          "#DD9060",
+          "#EDBEA2",
+          "#FAEBE2"
+        ]
+      },
+      "reader-night-fg": {
+        "role": "reader",
+        "displayName": "reader-night-fg",
+        "canonical": "#E6D6C8",
+        "tonalRamp": [
+          "#0E0A08",
+          "#2C231C",
+          "#4C3F34",
+          "#6C5E52",
+          "#8E7F73",
+          "#B0A296",
+          "#D0C7C0",
+          "#F1EEEB"
+        ]
+      },
+      "reader-night-highlight": {
+        "role": "reader",
+        "displayName": "reader-night-highlight",
+        "canonical": "#5A3A20",
+        "tonalRamp": [
+          "#110904",
+          "#34200E",
+          "#5A3A20",
+          "#7B593E",
+          "#9E7A5E",
+          "#C09D83",
+          "#DAC5B5",
+          "#F4EDE8"
+        ]
+      },
+      "kids-sky": {
+        "role": "kids",
+        "displayName": "kids-sky",
+        "canonical": "#7FD4F0",
+        "tonalRamp": [
+          "#000E14",
+          "#002A36",
+          "#014A5C",
+          "#056C85",
+          "#378FA9",
+          "#64B1CB",
+          "#A6D1E0",
+          "#E4F1F6"
+        ]
+      },
+      "kids-sky-shadow": {
+        "role": "kids",
+        "displayName": "kids-sky-shadow",
+        "canonical": "#4BAFD1",
+        "tonalRamp": [
+          "#000E15",
+          "#002A37",
+          "#014A5D",
+          "#006C88",
+          "#238FB0",
+          "#59B2D2",
+          "#A1D2E5",
+          "#E3F1F7"
+        ]
+      },
+      "kids-cream": {
+        "role": "kids",
+        "displayName": "kids-cream",
+        "canonical": "#FFF4DC",
+        "tonalRamp": [
+          "#0D0B06",
+          "#2A2417",
+          "#4A412D",
+          "#6A604C",
+          "#8B816C",
+          "#AEA48F",
+          "#CEC9BC",
+          "#F0EEEA"
+        ]
+      },
+      "kids-cream-shadow": {
+        "role": "kids",
+        "displayName": "kids-cream-shadow",
+        "canonical": "#EAD8B0",
+        "tonalRamp": [
+          "#0F0B04",
+          "#2E240C",
+          "#4F401C",
+          "#6F5F3B",
+          "#91805B",
+          "#B3A380",
+          "#D2C8B3",
+          "#F1EEE8"
+        ]
+      },
+      "kids-navy": {
+        "role": "kids",
+        "displayName": "kids-navy",
+        "canonical": "#1B2A4A",
+        "tonalRamp": [
+          "#070B14",
+          "#1A253B",
+          "#314163",
+          "#4F6185",
+          "#6F82A8",
+          "#93A5CA",
+          "#BECAE0",
+          "#EBEFF6"
+        ]
+      },
+      "kids-navy-shadow": {
+        "role": "kids",
+        "displayName": "kids-navy-shadow",
+        "canonical": "#0E1830",
+        "tonalRamp": [
+          "#080B12",
+          "#1D2536",
+          "#35415D",
+          "#54617E",
+          "#7482A1",
+          "#97A5C3",
+          "#C1C9DC",
+          "#ECEEF4"
+        ]
+      },
+      "kids-muted": {
+        "role": "kids",
+        "displayName": "kids-muted",
+        "canonical": "#34476E",
+        "tonalRamp": [
+          "#060B15",
+          "#18243E",
+          "#2E4168",
+          "#4C618A",
+          "#6D82AD",
+          "#90A5CF",
+          "#BCCAE3",
+          "#EAEFF7"
+        ]
+      },
+      "kids-yellow": {
+        "role": "kids",
+        "displayName": "kids-yellow",
+        "canonical": "#FFC94A",
+        "tonalRamp": [
+          "#120900",
+          "#312200",
+          "#553E00",
+          "#7B5C00",
+          "#A47B05",
+          "#CD9D1F",
+          "#E2C68A",
+          "#F6EEDC"
+        ]
+      },
+      "kids-orange": {
+        "role": "kids",
+        "displayName": "kids-orange",
+        "canonical": "#FF8A5B",
+        "tonalRamp": [
+          "#1C0300",
+          "#441200",
+          "#712600",
+          "#A33B00",
+          "#CC5C2C",
+          "#EF8359",
+          "#FAB79E",
+          "#FFE9E1"
+        ]
+      },
+      "kids-green": {
+        "role": "kids",
+        "displayName": "kids-green",
+        "canonical": "#22C55E",
+        "tonalRamp": [
+          "#001002",
+          "#002F0F",
+          "#005120",
+          "#037533",
+          "#049D46",
+          "#38C364",
+          "#97DDA4",
+          "#E0F5E3"
+        ]
+      },
+      "kids-green-shadow": {
+        "role": "kids",
+        "displayName": "kids-green-shadow",
+        "canonical": "#15964A",
+        "tonalRamp": [
+          "#001003",
+          "#002E11",
+          "#015023",
+          "#007536",
+          "#1F9B4F",
+          "#57BE75",
+          "#A1D9AD",
+          "#E3F4E6"
+        ]
+      },
+      "kids-purple": {
+        "role": "kids",
+        "displayName": "kids-purple",
+        "canonical": "#8B5CF6",
+        "tonalRamp": [
+          "#0E0226",
+          "#2D0064",
+          "#4E00A4",
+          "#6C35CF",
+          "#8B5DF7",
+          "#A98FFF",
+          "#CABFFE",
+          "#EFECFE"
+        ]
+      },
+      "kids-white": {
+        "role": "kids",
+        "displayName": "kids-white",
+        "canonical": "#FFFFFF",
+        "tonalRamp": [
+          "#0B0B0B",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#A5A5A5",
+          "#C9C9C9",
+          "#EEEEEE"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Karşılama gibi tek başına duran büyük anlar."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Ekran başlıkları."
+      },
+      "heading": {
+        "displayName": "Heading",
+        "purpose": "Bölüm ve panel başlıkları."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Arayüz metni."
+      },
+      "muted": {
+        "displayName": "Muted",
+        "purpose": "Yardımcı metin."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Büyük harfli küçük bölüm etiketleri."
+      },
+      "small": {
+        "displayName": "Small",
+        "purpose": "Süre, yazar ve sekme etiketleri."
+      },
+      "button": {
+        "displayName": "Button",
+        "purpose": "Buton metni."
+      },
+      "reading": {
+        "displayName": "Reading",
+        "purpose": "Kitap metni; kullanıcı 14 ile 28 arasında ayarlar."
+      },
+      "kids": {
+        "displayName": "Kids",
+        "purpose": "Yalnızca çocuk modu."
+      }
+    },
+    "shadows": [
+      {
+        "name": "floating-book",
+        "value": "0 12px 18px rgba(0,0,0,0.5)",
+        "purpose": "Her kitap kapağı; Android elevation 8."
+      },
+      {
+        "name": "quote-card",
+        "value": "0 10px 18px rgba(0,0,0,0.5)",
+        "purpose": "Alıntı paylaşım önizlemesi; Android elevation 10."
+      },
+      {
+        "name": "floating-bar",
+        "value": "0 6px 14px rgba(0,0,0,0.35)",
+        "purpose": "Okuyucu seçim çubuğu; Android elevation 8."
+      },
+      {
+        "name": "kids-hard",
+        "value": "0 8px 0 #4BAFD1",
+        "purpose": "Yalnızca çocuk modu: bulanıklıksız kalın gölge."
+      }
+    ],
+    "motion": [
+      {
+        "name": "press",
+        "value": "opacity 0.85, scale 0.98",
+        "purpose": "Buton basma geri bildirimi."
+      },
+      {
+        "name": "cover-press",
+        "value": "spring to scale 0.96",
+        "purpose": "Kitap kapağına dokunma."
+      },
+      {
+        "name": "float",
+        "value": "2600ms sine in-out loop",
+        "purpose": "Kapakların yavaş süzülmesi."
+      },
+      {
+        "name": "stamp",
+        "value": "420ms back-out, 250ms delay",
+        "purpose": "BİTTİ damgasının oturması."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "welcome-max",
+        "value": "560px"
+      },
+      {
+        "name": "sheet-max",
+        "value": "640px"
+      },
+      {
+        "name": "screen-max",
+        "value": "760px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Ekrandaki birincil eylem; Anahtar Işığı ile bir kez kullanılır.",
+      "html": "<button class=\"ds-btn-primary\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M8 5v14l11-7z\"/></svg>Dinlemeye başla</button>",
+      "css": ".ds-btn-primary{display:inline-flex;align-items:center;gap:8px;height:54px;padding:0 22px;border:0;border-radius:27px;background:#F0A35E;color:#1A1208;font:600 15px Inter,system-ui,sans-serif;transition:opacity .15s,transform .15s}.ds-btn-primary:hover{opacity:.92}.ds-btn-primary:active{opacity:.85;transform:scale(.98)}.ds-btn-primary:focus-visible{outline:2px solid #F3E3D3;outline-offset:2px}"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Birincil eylemin yanındaki ikinci seçenek.",
+      "html": "<button class=\"ds-btn-secondary\">Oku</button>",
+      "css": ".ds-btn-secondary{height:54px;padding:0 22px;border:1px solid #4A2525;border-radius:27px;background:#2B1515;color:#F3E3D3;font:600 15px Inter,system-ui,sans-serif;transition:opacity .15s,transform .15s}.ds-btn-secondary:hover{opacity:.92}.ds-btn-secondary:active{opacity:.85;transform:scale(.98)}.ds-btn-secondary:focus-visible{outline:2px solid #F0A35E;outline-offset:2px}"
+    },
+    {
+      "name": "Ghost Button",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "Geri planda kalan eylem.",
+      "html": "<button class=\"ds-btn-ghost\">Şimdilik geç</button>",
+      "css": ".ds-btn-ghost{height:54px;padding:0 22px;border:0;border-radius:27px;background:transparent;color:#F3E3D3;font:600 15px Inter,system-ui,sans-serif;transition:opacity .15s}.ds-btn-ghost:hover{opacity:.8}.ds-btn-ghost:active{opacity:.7}.ds-btn-ghost:focus-visible{outline:2px solid #F0A35E;outline-offset:2px}"
+    },
+    {
+      "name": "Chips",
+      "kind": "chip",
+      "refersTo": "chip",
+      "description": "Filtre çipleri; seçim parlaklıkla gösterilir.",
+      "html": "<div class=\"ds-chips\"><button class=\"ds-chip ds-chip-on\">Tümü</button><button class=\"ds-chip\">Roman</button><button class=\"ds-chip\">Klasik</button></div>",
+      "css": ".ds-chips{display:flex;gap:8px}.ds-chip{min-height:44px;padding:0 16px;border:1px solid #4A2525;border-radius:999px;background:transparent;color:#F3E3D3;font:600 13px Inter,system-ui,sans-serif}.ds-chip:hover{border-color:#B58E7A}.ds-chip:focus-visible{outline:2px solid #F0A35E;outline-offset:2px}.ds-chip-on{background:#F3E3D3;border-color:#F3E3D3;color:#1A0D0D}"
+    },
+    {
+      "name": "Search Field",
+      "kind": "input",
+      "refersTo": "search-field",
+      "description": "Keşfet ekranındaki arama alanı.",
+      "html": "<label class=\"ds-search\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" aria-hidden=\"true\"><circle cx=\"11\" cy=\"11\" r=\"7\"/><path d=\"m20 20-4-4\"/></svg><input placeholder=\"Kitap ya da yazar ara\" aria-label=\"Ara\"></label>",
+      "css": ".ds-search{display:flex;align-items:center;gap:10px;height:50px;width:300px;padding:0 14px;border:1px solid #4A2525;border-radius:16px;background:#2B1515;color:#B58E7A}.ds-search:focus-within{border-color:#B58E7A}.ds-search input{flex:1;min-width:0;border:0;outline:0;background:transparent;color:#F3E3D3;font:400 15px Inter,system-ui,sans-serif}.ds-search input::placeholder{color:#B58E7A}"
+    },
+    {
+      "name": "Streak Card",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "Ton ve çizgiyle ayrılan, gölgesiz standart kart.",
+      "html": "<div class=\"ds-card\"><div class=\"ds-card-head\"><strong>14 günlük seri</strong><span>26 / 30 dk</span></div><div class=\"ds-track\"><div class=\"ds-fill\"></div></div></div>",
+      "css": ".ds-card{width:300px;padding:16px;border:1px solid #4A2525;border-radius:20px;background:#2B1515;color:#F3E3D3;font:400 15px Inter,system-ui,sans-serif}.ds-card-head{display:flex;justify-content:space-between;margin-bottom:8px}.ds-card-head strong{font-weight:600}.ds-card-head span{font-size:13px;color:#B58E7A}.ds-track{height:6px;border-radius:6px;background:#4A2525;overflow:hidden}.ds-fill{width:86%;height:6px;background:#F0A35E}"
+    },
+    {
+      "name": "Book Cover",
+      "kind": "custom",
+      "refersTo": "book-cover",
+      "description": "Sistemin ana nesnesi; dünya katmanını taşır ve gölge alan tek öğedir.",
+      "html": "<div class=\"ds-cover\"><span class=\"ds-cover-spine\"></span><span class=\"ds-cover-lang\">TR</span><span class=\"ds-cover-cat\">KLASİK</span><div><div class=\"ds-cover-title\">Kürk Mantolu Madonna</div><div class=\"ds-cover-author\">SABAHATTİN ALİ</div></div></div>",
+      "css": ".ds-cover{position:relative;display:flex;flex-direction:column;justify-content:space-between;box-sizing:border-box;width:150px;height:218px;padding:15px;overflow:hidden;border-radius:12px;background:linear-gradient(135deg,#3A4A5E,#2F4F6F 50%,#14202E);color:#fff;box-shadow:0 12px 18px rgba(0,0,0,.5);font-family:Inter,system-ui,sans-serif;transition:transform .2s}.ds-cover:hover{transform:scale(.98)}.ds-cover-spine{position:absolute;inset:0 auto 0 0;width:9px;background:#00000030}.ds-cover-lang{position:absolute;top:9px;right:9px;padding:2px 6px;border-radius:6px;background:#F0A35E;color:#1A1208;font-size:10px;font-weight:600}.ds-cover-cat{font-size:9px;letter-spacing:1.2px;opacity:.85}.ds-cover-title{font:600 21px/1.08 Fraunces,Georgia,serif}.ds-cover-author{margin-top:7px;font-size:8px;letter-spacing:1px;opacity:.8}"
+    },
+    {
+      "name": "Mini Player",
+      "kind": "custom",
+      "refersTo": "mini-player",
+      "description": "Sekme çubuğunun üstünde yüzen küçük oynatıcı.",
+      "html": "<div class=\"ds-mini\"><span class=\"ds-mini-cover\"></span><div class=\"ds-mini-text\"><strong>Kürk Mantolu Madonna</strong><span>4. Bölüm</span></div><button aria-label=\"Oynat\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M8 5v14l11-7z\"/></svg></button><i></i></div>",
+      "css": ".ds-mini{position:relative;display:flex;align-items:center;gap:12px;box-sizing:border-box;width:320px;height:64px;padding:0 10px;overflow:hidden;border:1px solid #4A2525;border-radius:20px;background:#3A1C1C;font-family:Inter,system-ui,sans-serif}.ds-mini-cover{width:34px;height:49px;border-radius:3px;background:#2F4F6F}.ds-mini-text{flex:1;display:flex;flex-direction:column;min-width:0}.ds-mini-text strong{font-size:13px;font-weight:600;color:#F3E3D3}.ds-mini-text span{font-size:11px;color:#B58E7A}.ds-mini button{display:grid;place-items:center;width:44px;height:44px;border:0;border-radius:22px;background:transparent;color:#F3E3D3}.ds-mini button:hover{opacity:.8}.ds-mini button:focus-visible{outline:2px solid #F0A35E}.ds-mini i{position:absolute;left:0;bottom:0;width:38%;height:2px;background:#F0A35E}"
+    },
+    {
+      "name": "Finish Stamp",
+      "kind": "custom",
+      "refersTo": "finish-stamp",
+      "description": "Kitap bitince kapağa vurulan mürekkep mührü.",
+      "html": "<div class=\"ds-stamp\"><span>✓</span><b>BİTTİ</b></div>",
+      "css": ".ds-stamp{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;width:96px;height:96px;border:4px solid #F0A35E;border-radius:50%;background:#1A0E08B8;color:#F0A35E;font-family:Inter,system-ui,sans-serif;transform:rotate(-14deg)}.ds-stamp::before{content:\"\";position:absolute;inset:6px;border:2px dashed #F0A35E;border-radius:50%}.ds-stamp span{font-size:22px;line-height:1}.ds-stamp b{font-size:15px;font-weight:600;letter-spacing:1.4px}"
+    }
+  ],
+  "narrative": {
+    "northStar": "Anahtar Deliği",
+    "overview": "Fısıltı'da her kitap, kapısının ardında duran bir dünyadır. Arayüz kapının kendisidir: koyu, sıcak ve sessiz. Kullanıcı bir kapağa dokunduğunda delikten bakar; kitabın rengi ekrana sızar, oda onun ışığını alır. Sistem bu yüzden iki katmanla düşünür: **kapı** (uygulamanın sabit bordo karanlığı) ve **dünya** (her kitabın kendi rengi, illüstrasyonu ve sesi).\n\nHava masalsı, şiirsel ve gizemlidir; bu his süsle değil, karanlık ile tek bir ışık arasındaki gerilimle kurulur. Açılıştaki anahtar deliği, ses halkaları ve içeri dalan kamera bu fikrin en açık hâlidir. Günlük ekranlarda aynı fikir daha alçak sesle yaşar: amber ışık az ve anlamlı yerlerde görünür, Fraunces başlıklar kitap sayfası gibi durur, kontroller yumuşak ve dokunsaldır. Görev yüzeylerinde masal geri çekilir; okunabilirlik ve tanıdık kullanım önce gelir.\n\nYoğunluk orta düzeydedir. Tek bir okuyucu, tek elle, çoğu zaman loş bir ortamda kullanır. Kartlar geniş köşeli, dokunma alanları cömert, raflar yatay kayan kapak dizileridir. Çocuk modu bu dünyanın parçası değildir: gökyüzü mavisi, Baloo yazı tipi ve sert gölgeleriyle ayrı bir alt dünyadır.",
+    "keyCharacteristics": [
+      "Bordo karanlık üzerinde tek bir amber ışık",
+      "Kapaktan ekrana sızan kitap rengi",
+      "Fraunces başlık, Inter arayüz, Literata okuma metni",
+      "Hap biçimli, basınca hafifçe çöken kontroller",
+      "Gölge yalnızca kitap gibi nesnelerde",
+      "Yalnızca koyu arayüz; aydınlık okuma yalnızca okuyucu temalarında"
+    ],
+    "rules": [
+      {
+        "name": "The Tek Işık Rule",
+        "body": "Anahtar Işığı bir ekranda birincil eyleme ve durum bilgisine ayrılır. Süs olarak, geniş yüzey olarak ya da aynı anda birçok öğede kullanılmaz; gücü azlığındadır.",
+        "section": "colors"
+      },
+      {
+        "name": "The Kitap Sızar Rule",
+        "body": "Ekrana renk katacak olan arayüz değil kitaptır. Yeni bir renk icat etmeden önce kitabın kendi rengi `shade()` ile kullanılır.",
+        "section": "colors"
+      },
+      {
+        "name": "The Jeton Önce Rule",
+        "body": "Yeni kodda ham hex yazılmaz, `colors` kullanılır. Eklenen ton önce `src/theme/index.ts` dosyasına girer. Tek istisna kullanıcı verisidir: kapak ve koleksiyon renkleri veritabanına kaydedildiği için jeton değildir.",
+        "section": "colors"
+      },
+      {
+        "name": "The Başlık Kitaba Ait Rule",
+        "body": "Fraunces yalnızca başlık ve kitap sesi taşıyan metinde kullanılır. Düğme, etiket ve form metni her zaman Inter'dir.",
+        "section": "typography"
+      },
+      {
+        "name": "The Yerel Büyük Harf Rule",
+        "body": "Büyük harfe çevirirken dil dikkate alınır: Türkçede `i` harfi `İ` olur. `toUpperCase` değil, `toLocaleUpperCase` kullanılır.",
+        "section": "typography"
+      },
+      {
+        "name": "The Arapça Serbest Rule",
+        "body": "Sağdan sola metinde Fraunces zorlanmaz; yazı tipi sisteme bırakılır, hizalama sağa alınır ve harf aralığı sıfırlanır, çünkü aralık Arapça harflerin bağını koparır.",
+        "section": "typography"
+      },
+      {
+        "name": "The Sabit Nesne Rule",
+        "body": "Kapak, damga, 3D kitap ve paylaşılan alıntı kartı üzerindeki yazılar sistem yazı boyutuyla büyümez (`allowFontScaling={false}`), çünkü bunlar arayüz metni değil, oranı korunması gereken nesnelerdir. Geri kalan tüm metinler büyür; bu yüzden düğme ve satırlar sabit `height` değil `minHeight` kullanır.",
+        "section": "typography"
+      },
+      {
+        "name": "The Nesne Rule",
+        "body": "Gölge bir nesneyi işaret eder, bir yüzeyi değil. Kart, panel ve liste satırı gölge almaz; ton ve çizgiyle ayrılır.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** her yeni ekranı önce kapı ve dünya katmanlarıyla düşün: uygulama sabit karanlığı taşır, renk kitaptan gelir.",
+      "**Do** birincil eylemi ekranda bir kez Anahtar Işığı ile göster.",
+      "**Do** yeni yüzeyleri ton farkı ve bir piksellik Kapı Kenarı ile ayır.",
+      "**Do** dokunulabilir her öğeyi `tap()` dokunsal geri bildirimiyle bağla ve en az 44 px gerçek yükseklik ver.",
+      "**Do** ortak `T`, `Button`, `Tap`, `Chip`, `Progress`, `Screen`, `BackHeader` ve `Sheet` bileşenlerini kullan.",
+      "**Do** her animasyonda ve otomatik kaydırmada \"Hareketi azalt\" ayarına uy.",
+      "**Do** boş durumları `EmptyKeyhole` ile çiz.",
+      "**Do** beş dilin en uzun metnini ve sağdan sola düzeni deneyerek yerleşimi doğrula."
+    ],
+    "donts": [
+      "**Don't** Anahtar Işığı'nı geniş zemin ya da süs olarak kullanma.",
+      "**Don't** yetişkin ekranlarına aydınlık tema ekleme; aydınlık yalnızca okuyucu temalarına aittir.",
+      "**Don't** kart, panel ve liste satırına gölge verme.",
+      "**Don't** Fraunces'i düğme, etiket ya da form metninde kullanma.",
+      "**Don't** çocuk modu renklerini, Baloo yazı tipini ya da sert gölgeyi yetişkin ekranlarına taşıma.",
+      "**Don't** yeni kodda ham hex değer yaz.",
+      "**Don't** masalsı havayı okunabilirliğin ya da tanıdık kullanımın önüne koyma."
+    ]
+  }
+}

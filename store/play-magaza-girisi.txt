@@ -1,0 +1,41 @@
+UYGULAMA ADI
+Fısıltı: Sesli Kitap & E-Kitap
+
+KISA AÇIKLAMA
+Dünya klasiklerini dinle ya da oku. İlk bölümler ücretsiz, 7 gün ücretsiz dene.
+
+TAM AÇIKLAMA
+Fısıltı ile kitaplar kulağına fısıldar.
+
+Sabahattin Ali'den Victor Hugo'ya, Abdulla Qodiriy'den Cervantes'e dünya klasiklerini sesli dinle ya da e-kitap olarak oku. Yolda, işte, sporda ya da yatmadan önce — kaldığın yerden devam et.
+
+DİNLE
+• Farklı anlatıcı sesleri arasından seç
+• Hız ayarı ve uyku zamanlayıcısı
+• İnternetsiz dinlemek ve okumak için indir
+• Kilit ekranından ve kulaklıktan kontrol
+
+OKU
+• Gündüz, sepya ve gece temaları
+• Yazı boyutunu kendine göre ayarla
+• Sevdiğin cümleyi seç, alıntı olarak kaydet
+• Alıntılarını güzel bir kartla paylaş
+
+BİRÇOK DİL
+• Kitapları Türkçe, English, Oʻzbekcha, العربية ve Español baskılarıyla keşfet
+• Uygulamayı Türkçe, İngilizce ya da Özbekçe kullan
+
+AİLE
+• Aile planıyla 3 yetişkine kadar ayrı profil
+• Ebeveyn kontrollü, PIN korumalı çocuk profili
+
+ALIŞKANLIK
+• Günlük dinleme/okuma hedefi ve seri
+• Yıllık okuma hedefi, istatistikler ve rozetler
+• Tüm cihazlarında kaldığın yer, alıntıların ve koleksiyonların eşitlenir
+
+ABONELİK
+Her kitabın ilk bölümü ücretsiz. Tüm bölümler, indirme ve aile profilleri için abone ol: aylık, yıllık veya aile planı. Yeni abonelere 7 gün ücretsiz deneme. Abonelik, dönem bitiminden önce iptal edilmezse otomatik yenilenir. Ödeme Google Play hesabından alınır. Aboneliği Google Play → Ödemeler ve abonelikler bölümünden ya da uygulamada Profil → Aboneliği yönet'ten istediğin zaman iptal edebilirsin.
+
+Kullanım Koşulları: https://kitap-app.expo.app/yasal/kosullar.html
+Gizlilik Politikası: https://kitap-app.expo.app/yasal/gizlilik.html

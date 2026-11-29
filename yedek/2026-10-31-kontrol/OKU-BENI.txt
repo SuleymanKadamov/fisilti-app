@@ -1,0 +1,6 @@
+31 Ekim 2026 - genel kontrol yedeği
+Bu klasördeki .bak dosyaları, değiştirilmeden ÖNCEKİ hallerdir.
+Bir değişikliği geri almak için: dosyanın sonundaki ".bak"ı sil ve aynı yoldaki dosyanın üstüne kopyala.
+(Örn. yedek/2026-10-31-kontrol/src/app/player.tsx.bak → src/app/player.tsx)
+Yeni eklenen dosyalar (eas.json, .easignore, YAYIN.md, assets/notification-icon.png, legal-site/hesap-silme.html)
+istersen doğrudan silinebilir.

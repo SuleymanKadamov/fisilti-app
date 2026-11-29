@@ -1,0 +1,56 @@
+# Ödeme kurulumu (RevenueCat)
+
+Kod hazır. Mağaza hesapları (Google Play / Apple) açılınca aşağıdaki adımları sırayla yap.
+Anahtar girilmeden uygulama eskisi gibi çalışır, satın alma sadece telefonda taklit edilir.
+
+## 1. RevenueCat hesabı
+1. https://app.revenuecat.com adresinden ücretsiz hesap aç.
+2. **Create project** → adı: `Fısıltı`.
+
+## 2. Mağaza ürünleri (6 tane)
+Her mağazada bu ürünleri oluştur. Ürün kimliğinde mutlaka `month`, `year` veya `family` geçmeli.
+
+| Ürün kimliği | Plan | Fiyat | Deneme |
+|---|---|---|---|
+| `fisilti_year_trial` | Yıllık | 1.499,99 ₺ | 7 gün ücretsiz |
+| `fisilti_month_trial` | Aylık | 359,99 ₺ (ilk 3 ay 179,99 ₺) | 7 gün ücretsiz |
+| `fisilti_family_trial` | Aile | 459,99 ₺ | 7 gün ücretsiz |
+| `fisilti_year` | Yıllık | 1.499,99 ₺ | yok |
+| `fisilti_month` | Aylık | 359,99 ₺ (ilk 3 ay 179,99 ₺) | yok |
+| `fisilti_family` | Aile | 459,99 ₺ | yok |
+
+- **Apple:** hepsi aynı abonelik grubunda olsun.
+- **Google Play:** her plan bir abonelik. Denemeli olanlarda "ücretsiz deneme" teklifi açık olsun.
+
+Fiyatları değiştirirsen `src/lib/pricing.ts` dosyasını da aynı yap.
+
+## 3. RevenueCat ayarları
+1. **Entitlements** → `premium` oluştur ve 6 ürünün hepsini ekle.
+2. **Offerings** → iki teklif oluştur:
+   - `default` (Current olarak işaretle): paketler `$rc_annual` → year_trial, `$rc_monthly` → month_trial, `family` (Custom) → family_trial
+   - `direct`: paketler `$rc_annual` → year, `$rc_monthly` → month, `family` → family
+3. **API keys** → iOS ve Android "public" anahtarlarını `.env` dosyasına yaz:
+   ```
+   EXPO_PUBLIC_RC_IOS_KEY=appl_...
+   EXPO_PUBLIC_RC_ANDROID_KEY=goog_...
+   ```
+
+## 4. Webhook (satın alma → sunucu)
+1. Uzun ve rastgele bir gizli değer üret (en az 32 karakter).
+2. Terminalde:
+   ```
+   npx supabase secrets set REVENUECAT_WEBHOOK_SECRET=<gizli-değer> --project-ref obnybtvgsukufjgtlacl
+   npx supabase functions deploy revenuecat-webhook --project-ref obnybtvgsukufjgtlacl
+   ```
+3. RevenueCat → **Integrations → Webhooks**:
+   - URL: `https://obnybtvgsukufjgtlacl.supabase.co/functions/v1/revenuecat-webhook`
+   - Authorization header: `Bearer <gizli-değer>`
+4. İsteğe bağlı: hesap değiştirmeleri (TRANSFER) için RevenueCat **Secret API key**'i sunucuya ekle:
+   ```
+   npx supabase secrets set REVENUECAT_API_KEY=sk_... --project-ref obnybtvgsukufjgtlacl
+   ```
+   Bu anahtar sadece sunucuda durur. Uygulamaya ve `.env` dosyasına asla yazma.
+
+## 5. Test
+Gerçek satın alma Expo Go'da çalışmaz. Geliştirme sürümü (EAS development build) gerekir.
+Android sürümünü hazırlarken bunu birlikte yapacağız.

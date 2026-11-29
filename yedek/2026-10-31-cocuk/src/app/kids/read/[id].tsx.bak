@@ -1,0 +1,157 @@
+// Çocuk modu — "Birlikte oku": anlatıcı okudukça kelimeler sırayla yanar
+import { router, useLocalSearchParams } from 'expo-router';
+import React, { useEffect, useState } from 'react';
+import { Pressable, Text, View } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
+import { Bear, Owl } from '@/components/Mascots';
+import { Icon } from '@/components/ui';
+import { bookLangs, getBook, type Lang, pickLang } from '@/data/books';
+import { useT } from '@/i18n';
+import { fetchChapterText } from '@/lib/catalog';
+import { press } from '@/lib/haptics';
+import { chapterDuration, useApp } from '@/store';
+import { fonts, kids, shade } from '@/theme';
+
+function RoundButton({ icon, label, onPress, size = 64, bg = kids.white, shadow = kids.creamShadow, color = kids.navy }: { icon: React.ComponentProps<typeof Icon>['name']; label: string; onPress: () => void; size?: number; bg?: string; shadow?: string; color?: string }) {
+  return (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityLabel={label}
+      onPress={() => {
+        press();
+        onPress();
+      }}
+      style={({ pressed }) => ({
+        width: size,
+        height: size,
+        borderRadius: size / 2,
+        backgroundColor: bg,
+        alignItems: 'center',
+        justifyContent: 'center',
+        shadowColor: shadow,
+        shadowOpacity: 1,
+        shadowRadius: 0,
+        shadowOffset: { width: 0, height: pressed ? 2 : 6 },
+        elevation: 4,
+        transform: [{ translateY: pressed ? 4 : 0 }],
+      })}
+    >
+      <Icon name={icon} size={size * 0.42} color={color} />
+    </Pressable>
+  );
+}
+
+export default function KidsRead() {
+  const t = useT();
+  const uiLang = useApp((s) => s.uiLang);
+  const { id } = useLocalSearchParams<{ id: string }>();
+  const book = getBook(id);
+  const player = useApp((s) => s.player);
+  const { play, togglePlay, seekTo, seek } = useApp.getState();
+  const [lang, setLang] = useState<Lang>(() => (book ? pickLang(book, player.bookId === id ? player.lang : uiLang) : 'tr'));
+  // masal metni katalogda gelmez: açılınca sunucudan getirilir
+  const [texts, setTexts] = useState<Record<string, string>>({});
+  const listed = book?.editions[lang]?.chapters[0]?.text ?? '';
+  useEffect(() => {
+    if (!book || listed || texts[lang] !== undefined) return;
+    fetchChapterText(book.id, lang, 0).then((b) => setTexts((x) => ({ ...x, [lang]: b ?? '' })));
+  }, [book, lang, listed, texts]);
+
+  if (!book) return null;
+  const ed = book.editions[lang]!;
+  const ch = ed.chapters[0];
+  const words = (ch.text || texts[lang] || '').split(/\s+/).filter(Boolean);
+  const active = player.bookId === id && player.lang === lang;
+  const frac = active ? player.position / (chapterDuration(player) || ch.durationSec) : 0;
+  const idx = active ? Math.min(words.length - 1, Math.floor(frac * words.length)) : -1;
+  const done = active && frac >= 1;
+  const playing = active && player.playing;
+
+  const onPlay = () => {
+    if (!active) return play(book.id, { lang, chapter: 0 });
+    if (done) {
+      seekTo(0);
+      if (!player.playing) togglePlay();
+      return;
+    }
+    togglePlay();
+  };
+
+  return (
+    <SafeAreaView style={{ flex: 1, backgroundColor: kids.cream }}>
+      <View style={{ flex: 1, width: '100%', maxWidth: 720, alignSelf: 'center', paddingHorizontal: 20 }}>
+        <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginTop: 8 }}>
+          <RoundButton icon="chevron-back" label={t('common.back')} size={52} onPress={() => router.back()} />
+          <Text numberOfLines={1} style={{ flex: 1, textAlign: 'center', fontFamily: fonts.kids, fontSize: 18, color: kids.navy, marginHorizontal: 8 }}>
+            {ed.title}
+          </Text>
+          <View style={{ width: 52 }} />
+        </View>
+
+        {/* resim alanı */}
+        <View style={{ marginTop: 16, height: 220, borderRadius: 32, backgroundColor: book.color.toLowerCase() === kids.sky.toLowerCase() ? '#3E8ED0' : book.color, overflow: 'hidden', shadowColor: shade(book.color, 0.25), shadowOpacity: 1, shadowRadius: 0, shadowOffset: { width: 0, height: 10 }, elevation: 6 }}>
+          <View style={{ position: 'absolute', right: 30, top: 26, width: 60, height: 60, borderRadius: 30, backgroundColor: '#FFE27A' }} />
+          <View style={{ position: 'absolute', left: -40, right: -40, bottom: -70, height: 160, borderRadius: 200, backgroundColor: '#3FA34D' }} />
+          <View style={{ position: 'absolute', left: 0, right: 0, bottom: 40, alignItems: 'center' }}>{book.id === 'pofuduk' ? <Bear size={130} /> : <Owl size={120} />}</View>
+          {playing && <Text style={{ position: 'absolute', left: 22, top: 22, fontFamily: fonts.kidsHeavy, fontSize: 26, color: kids.white }}>{book.id === 'pofuduk' ? 'Z z z…' : '♪'}</Text>}
+        </View>
+
+        {/* kelimeler */}
+        <View style={{ marginTop: 20, flexDirection: 'row', flexWrap: 'wrap', gap: 4, minHeight: 140, alignContent: 'flex-start' }}>
+          {words.map((w, i) => (
+            <Text
+              key={i}
+              style={{
+                fontFamily: fonts.kids,
+                fontSize: 25,
+                lineHeight: 33,
+                paddingHorizontal: 5,
+                borderRadius: 10,
+                overflow: 'hidden',
+                backgroundColor: i === idx && !done ? kids.yellow : 'transparent',
+                color: i < idx || done ? '#8A94A8' : kids.navy,
+              }}
+            >
+              {w}
+            </Text>
+          ))}
+        </View>
+
+        {done && (
+          <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10, alignSelf: 'center', backgroundColor: kids.white, borderRadius: 20, paddingHorizontal: 16, height: 44 }}>
+            <Icon name="star" size={22} color="#F59E0B" />
+            <Text style={{ fontFamily: fonts.kids, fontSize: 17, color: kids.navy }}>{t('kids.star')}</Text>
+          </View>
+        )}
+
+        <View style={{ flex: 1 }} />
+
+        <View style={{ flexDirection: 'row', justifyContent: 'center', gap: 8, marginBottom: 18, flexWrap: 'wrap' }}>
+          {bookLangs(book).map((l) => {
+            const on = l.id === lang;
+            return (
+              <Pressable
+                key={l.id}
+                accessibilityRole="button"
+                accessibilityState={{ selected: on }}
+                onPress={() => {
+                  setLang(l.id);
+                  if (active) play(book.id, { lang: l.id, chapter: 0 });
+                }}
+                style={{ height: 42, paddingHorizontal: 16, borderRadius: 21, backgroundColor: on ? kids.navy : kids.white, justifyContent: 'center' }}
+              >
+                <Text style={{ fontFamily: fonts.kids, fontSize: 15, color: on ? kids.white : kids.navy }}>{l.label}</Text>
+              </Pressable>
+            );
+          })}
+        </View>
+
+        <View style={{ flexDirection: 'row', justifyContent: 'center', alignItems: 'center', gap: 24, marginBottom: 24 }}>
+          <RoundButton icon="refresh" label={t('kids.restart')} onPress={() => (active ? seekTo(0) : undefined)} />
+          <RoundButton icon={playing ? 'pause' : 'play'} label={playing ? t('player.pause') : t('player.play')} size={96} bg={kids.green} shadow={kids.greenShadow} color={kids.white} onPress={onPlay} />
+          <RoundButton icon="play-forward" label={t('kids.forward')} onPress={() => (active ? seek(3) : undefined)} />
+        </View>
+      </View>
+    </SafeAreaView>
+  );
+}

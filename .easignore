@@ -1,0 +1,40 @@
+# EAS Build'e (bulut) gönderilmeyecek dosyalar.
+# .gitignore'dan tek farkı: ".env" GÖNDERİLİR, çünkü uygulamanın Supabase adresi ve herkese açık (public) anahtarları orada.
+# Gizli anahtarların durduğu .env.audio ve diğerleri GÖNDERİLMEZ.
+
+node_modules/
+.expo/
+dist/
+web-build/
+expo-env.d.ts
+/ios
+/android
+*.jks
+*.p8
+*.p12
+*.key
+*.pem
+*.mobileprovision
+*.tsbuildinfo
+npm-debug.*
+.DS_Store
+
+# gizli anahtarlar (asla gönderilmez)
+.env.audio
+.env.*.local
+supabase/.env
+supabase/.temp/
+client_secret*.json
+
+# uygulamaya girmeyen klasörler (yükleme hızlansın)
+/content/
+/store/
+/legal-site/
+/ses-deneme/
+/scripts/
+/supabase/
+/*.sql
+*.log
+
+# değişiklik yedekleri
+/yedek/

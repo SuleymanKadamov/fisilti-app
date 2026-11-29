@@ -1,0 +1,188 @@
+// Ana sayfa
+import { LinearGradient } from 'expo-linear-gradient';
+import { router } from 'expo-router';
+import React, { useMemo, useState } from 'react';
+import { Pressable, ScrollView, Text, View } from 'react-native';
+import { Avatar } from '@/components/Avatar';
+import { BookCover } from '@/components/BookCover';
+import { Owl } from '@/components/Mascots';
+import { Chip, Icon, IconButton, Progress, Screen, SectionHeader, T } from '@/components/ui';
+import { adultBooks, type Book, bookTitle, CATEGORY_IDS, type CategoryId, getBook, LANGS, ownLangFirst } from '@/data/books';
+import { catKey, type TKey, useT } from '@/i18n';
+import { isSubscribed, streakDays, today, TRIAL_DAYS, useActiveProfile, useApp } from '@/store';
+import { colors, fonts, kids } from '@/theme';
+
+function greetingKey(): TKey {
+  const h = new Date().getHours();
+  if (h < 6) return 'home.night';
+  if (h < 12) return 'home.morning';
+  if (h < 18) return 'home.day';
+  return 'home.evening';
+}
+
+function Shelf({ books: list }: { books: Book[] }) {
+  const uiLang = useApp((s) => s.uiLang);
+  const books = ownLangFirst(list, uiLang);
+  return (
+    <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 14, paddingRight: 20 }} style={{ marginHorizontal: -20, paddingLeft: 20 }}>
+      {books.map((b) => (
+        <View key={b.id} style={{ width: 112, gap: 8 }}>
+          <BookCover book={b} width={112} onPress={() => router.push(`/book/${b.id}`)} />
+          <Text numberOfLines={1} style={{ fontFamily: fonts.bodyMedium, fontSize: 13, color: colors.text }}>
+            {bookTitle(b, uiLang)}
+          </Text>
+          <Text numberOfLines={1} style={{ fontFamily: fonts.body, fontSize: 11, color: colors.textMuted }}>
+            {b.author}
+          </Text>
+        </View>
+      ))}
+    </ScrollView>
+  );
+}
+
+export default function Home() {
+  useApp((s) => s.catalogRev); // kitaplar yenilenince ekran yeniden çizilsin
+  const t = useT();
+  const profile = useActiveProfile();
+  const pid = profile?.id ?? '_';
+  const progress = useApp((s) => s.progress[pid]);
+  const finished = useApp((s) => s.finished[pid]);
+  const days = useApp((s) => s.activity[pid]);
+  const goal = useApp((s) => s.dailyGoalMin);
+  const interests = useApp((s) => s.interests);
+  const uiLang = useApp((s) => s.uiLang);
+  const sub = useApp((s) => s.subscription);
+  const profiles = useApp((s) => s.profiles);
+  const play = useApp((s) => s.play);
+  const [cat, setCat] = useState<CategoryId | 'all'>('all');
+
+  const todayMin = Math.floor((days?.[today()] ?? 0) / 60);
+  const streak = streakDays(days);
+  const hasKid = profiles.some((p) => p.kind === 'kid');
+
+  const recent = useMemo(() => {
+    if (!progress) return undefined;
+    // bitirilen kitap (sonradan tekrar açılmadıysa) "kaldığın yerden" listesinde durmaz
+    const [id, p] = Object.entries(progress).filter(([bid, x]) => !finished?.[bid] || x.updatedAt > finished[bid].at).sort((a, b) => b[1].updatedAt - a[1].updatedAt)[0] ?? [];
+    const book = id ? getBook(id) : undefined;
+    return book && p && !book.kids ? { book, p } : undefined;
+  }, [progress, finished]);
+
+  const filtered = cat === 'all' ? adultBooks : adultBooks.filter((b) => b.categories.includes(cat));
+  const forYou = adultBooks.filter((b) => b.categories.some((c) => interests.includes(c)));
+
+  return (
+    <Screen>
+      <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginTop: 12 }}>
+        <View style={{ gap: 4, flex: 1 }}>
+          <T v="muted">
+            {t(greetingKey())}
+            {profile ? `, ${profile.name}` : ''}
+          </T>
+          <T v="title" style={{ fontSize: 27 }}>
+            {t('home.title')}
+          </T>
+        </View>
+        <Pressable accessibilityRole="button" accessibilityLabel={t('home.switchProfile')} onPress={() => router.push('/profiles')}>
+          <Avatar uri={profile?.avatarUri} name={profile?.name ?? '?'} size={46} radius={23} color={profile?.color} />
+        </Pressable>
+      </View>
+
+      {/* günlük hedef + seri */}
+      <Pressable accessibilityRole="button" accessibilityLabel={t('stats.open')} onPress={() => router.push('/stats')} style={{ marginTop: 20, backgroundColor: colors.surface, borderRadius: 20, padding: 16, flexDirection: 'row', gap: 14, alignItems: 'center', borderWidth: 1, borderColor: colors.border }}>
+        <View style={{ width: 48, height: 48, borderRadius: 14, backgroundColor: '#3A2414', alignItems: 'center', justifyContent: 'center' }}>
+          <Icon name="flame" size={24} color={colors.accent} />
+        </View>
+        <View style={{ flex: 1, gap: 8 }}>
+          <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
+            <Text style={{ fontFamily: fonts.bodySemi, fontSize: 15, color: colors.text }}>{streak > 0 ? t('home.streak', { n: streak }) : t('home.startStreak')}</Text>
+            <T v="muted">
+              {todayMin} / {t('common.min', { n: goal })}
+            </T>
+          </View>
+          <Progress value={todayMin / goal} height={6} />
+          <T v="muted" style={{ fontSize: 12 }}>
+            {todayMin >= goal ? t('home.goalDone') : t('home.goalLeft', { n: goal - todayMin })}
+          </T>
+        </View>
+        <Icon name="chevron-forward" size={18} color={colors.textMuted} />
+      </Pressable>
+
+      {!isSubscribed(sub) && (
+        <Pressable onPress={() => router.push('/paywall')} accessibilityRole="button" style={{ marginTop: 14, borderRadius: 20, overflow: 'hidden' }}>
+          <LinearGradient colors={['#8B3434', '#5E1F1F']} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={{ padding: 16, flexDirection: 'row', alignItems: 'center', gap: 12 }}>
+            <View style={{ flex: 1, gap: 4 }}>
+              <Text style={{ fontFamily: fonts.display, fontSize: 18, color: '#FBE9D8' }}>{t('home.trialTitle', { n: TRIAL_DAYS })}</Text>
+              <Text style={{ fontFamily: fonts.body, fontSize: 12, color: '#F0C9A8' }}>{t('home.trialSub')}</Text>
+            </View>
+            <Icon name="arrow-forward-circle" size={32} color={colors.accent} />
+          </LinearGradient>
+        </Pressable>
+      )}
+
+      {recent && (
+        <View style={{ marginTop: 24, gap: 12 }}>
+          <T v="label">{t('home.continue')}</T>
+          <View style={{ backgroundColor: '#2E1717', borderRadius: 24, padding: 16, flexDirection: 'row', gap: 16, alignItems: 'center' }}>
+            <BookCover book={recent.book} width={86} title={bookTitle(recent.book, recent.p.lang)} onPress={() => router.push(`/book/${recent.book.id}?lang=${recent.p.lang}`)} />
+            <View style={{ flex: 1, gap: 8 }}>
+              <T v="heading">{bookTitle(recent.book, recent.p.lang)}</T>
+              <T v="muted">
+                {recent.book.editions[recent.p.lang]?.chapters[recent.p.chapter]?.title ?? ''} · {LANGS.find((l) => l.id === recent.p.lang)?.label}
+              </T>
+              <Progress value={(recent.p.chapter + 1) / (recent.book.editions[recent.p.lang]?.chapters.length ?? 1)} />
+              <View style={{ flexDirection: 'row', gap: 10, alignItems: 'center' }}>
+                <IconButton name="play" label={t('home.resume')} bg={colors.accent} color={colors.accentText} onPress={() => play(recent.book.id, { lang: recent.p.lang })} />
+                <IconButton name="book-outline" label={t('home.toReader')} onPress={() => router.push(`/reader/${recent.book.id}?lang=${recent.p.lang}`)} />
+              </View>
+            </View>
+          </View>
+        </View>
+      )}
+
+      <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{ marginTop: 24, marginHorizontal: -20 }} contentContainerStyle={{ gap: 8, paddingHorizontal: 20 }}>
+        <Chip label={t('common.all')} active={cat === 'all'} onPress={() => setCat('all')} />
+        {CATEGORY_IDS.filter((c) => c !== 'cocuk').map((c) => (
+          <Chip key={c} label={t(catKey(c))} active={cat === c} onPress={() => setCat(c)} />
+        ))}
+      </ScrollView>
+
+      <View style={{ marginTop: 20 }}>
+        <SectionHeader title={cat === 'all' ? t('home.forYou') : t(catKey(cat))} action={t('common.seeAll')} onAction={() => router.push('/explore')} />
+        <Shelf books={cat === 'all' && forYou.length ? forYou : filtered} />
+      </View>
+
+      {/* çocuk modu girişi */}
+      <Pressable
+        accessibilityRole="button"
+        onPress={() => router.push('/profiles')}
+        style={{ marginTop: 28, borderRadius: 24, backgroundColor: kids.sky, padding: 16, flexDirection: 'row', alignItems: 'center', gap: 14, overflow: 'hidden' }}
+      >
+        <View style={{ position: 'absolute', right: -20, top: -10, width: 110, height: 40, borderRadius: 20, backgroundColor: '#FFFFFF80' }} />
+        <Owl size={64} />
+        <View style={{ flex: 1, gap: 2 }}>
+          <Text style={{ fontFamily: fonts.kidsHeavy, fontSize: 21, color: kids.navy }}>{t('home.kidsTitle')}</Text>
+          <Text style={{ fontFamily: fonts.kidsMedium, fontSize: 14, color: kids.muted }}>{hasKid ? t('home.kidsSub') : t('profiles.add')}</Text>
+        </View>
+        <Icon name="chevron-forward-circle" size={30} color={kids.navy} />
+      </Pressable>
+
+      {(
+        [
+          [t('home.inYourLang'), adultBooks.filter((b) => !!b.editions[uiLang])],
+          [t('home.classics'), adultBooks.filter((b) => b.categories.includes('klasik'))],
+          [t('home.stories'), adultBooks.filter((b) => b.categories.some((c) => c === 'oyku' || c === 'tiyatro'))],
+          [t('home.genre'), adultBooks.filter((b) => b.categories.some((c) => c === 'polisiye' || c === 'fantastik' || c === 'bilimkurgu'))],
+          [t('home.bizSelf'), adultBooks.filter((b) => b.categories.includes('is') || b.categories.includes('kisisel'))],
+        ] as [string, Book[]][]
+      )
+        .filter(([, list]) => list.length > 0)
+        .map(([title, list]) => (
+          <View key={title} style={{ marginTop: 28 }}>
+            <SectionHeader title={title} />
+            <Shelf books={list} />
+          </View>
+        ))}
+    </Screen>
+  );
+}

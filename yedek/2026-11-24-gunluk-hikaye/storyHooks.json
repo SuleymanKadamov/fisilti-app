@@ -1,0 +1,520 @@
+{
+ "book": {
+  "kurk-mantolu-madonna": {
+   "tr": {
+    "q": "Bir tabloya âşık olunur mu?",
+    "a": "Raif Efendi oldu. Ve hayatı bir defterde saklı kaldı."
+   },
+   "en": {
+    "q": "Can you fall in love with a painting?",
+    "a": "Raif did. His whole life ended up hidden in a notebook."
+   },
+   "uz": {
+    "q": "Bir rasmga oshiq bo‘lish mumkinmi?",
+    "a": "Raif afandi bo‘ldi. Butun hayoti bir daftarda yashirinib qoldi."
+   }
+  },
+  "kuyucakli-yusuf": {
+   "tr": {
+    "q": "Sevdiğin için her şeyi göze alır mısın?",
+    "a": "Yusuf aldı. Bir kasaba, bir aşk, bir isyan."
+   },
+   "en": {
+    "q": "Would you risk everything for the one you love?",
+    "a": "Yusuf did. One town, one love, one rebellion."
+   },
+   "uz": {
+    "q": "Sevganing uchun hamma narsani xatarga qo‘yasanmi?",
+    "a": "Yusuf qo‘ydi. Bir qishloq, bir muhabbat, bir isyon."
+   }
+  },
+  "icimizdeki-seytan": {
+   "tr": {
+    "q": "Hatalarımız bizim mi, içimizdeki şeytanın mı?",
+    "a": "Ömer bahaneyi buldu. Ya sen?"
+   },
+   "en": {
+    "q": "Are our mistakes ours, or the devil within?",
+    "a": "Ömer found his excuse. What about you?"
+   },
+   "uz": {
+    "q": "Xatolarimiz o‘zimiznikimi yoki ichimizdagi shaytonnikimi?",
+    "a": "Umar bahonasini topdi. Sen-chi?"
+   }
+  },
+  "otkan-kunlar": {
+   "tr": {
+    "q": "Bir aşk, bir şehir ve bir iftira…",
+    "a": "Otabek ile Kumuş’un hikâyesi bir asırdır okunuyor."
+   },
+   "en": {
+    "q": "One love, one city and one slander…",
+    "a": "Otabek and Kumush’s story has been read for a century."
+   },
+   "uz": {
+    "q": "Bir muhabbat, bir shahar va bir tuhmat…",
+    "a": "Otabek va Kumush qissasi bir asrdan beri o‘qiladi."
+   }
+  },
+  "mehrobdan-chayon": {
+   "tr": {
+    "q": "Saray dalkavuklarla doluysa?",
+    "a": "Anvar ile Ra’no’nun aşkı, hilelerin ortasında."
+   },
+   "en": {
+    "q": "What if the palace is full of flatterers?",
+    "a": "Anvar and Ra’no’s love, caught in a web of schemes."
+   },
+   "uz": {
+    "q": "Saroy xushomadgo‘ylarga to‘la bo‘lsa-chi?",
+    "a": "Anvar va Ra’noning muhabbati makr-hiylalar orasida."
+   }
+  },
+  "kecha-va-kunduz": {
+   "tr": {
+    "q": "Gece mi, gündüz mü?",
+    "a": "Zebi’nin sesi güzeldi. Kaderi değil."
+   },
+   "en": {
+    "q": "Night or day?",
+    "a": "Zebi had a beautiful voice. Not a beautiful fate."
+   },
+   "uz": {
+    "q": "Kechami yo kunduz?",
+    "a": "Zebining ovozi go‘zal edi. Taqdiri emas."
+   }
+  },
+  "sherlock-holmes": {
+   "tr": {
+    "q": "Bir bakışta her şeyi bilen biri var mı?",
+    "a": "Baker Sokağı 221B. Kapı açık."
+   },
+   "en": {
+    "q": "Can someone know everything at a glance?",
+    "a": "221B Baker Street. The door is open."
+   },
+   "uz": {
+    "q": "Bir qarashda hammasini biladigan odam bormi?",
+    "a": "Beyker ko‘chasi, 221B. Eshik ochiq."
+   }
+  },
+  "hound-baskervilles": {
+   "tr": {
+    "q": "Bataklıktan gelen o uluma…",
+    "a": "Bir lanet mi, yoksa bir cinayet mi?"
+   },
+   "en": {
+    "q": "That howl from the moor…",
+    "a": "A curse, or a murder?"
+   },
+   "uz": {
+    "q": "Botqoqlikdan kelgan o‘sha uvillash…",
+    "a": "La’natmi yoki qotillikmi?"
+   }
+  },
+  "dracula": {
+   "tr": {
+    "q": "Şatoya gece misafir olur musun?",
+    "a": "Jonathan oldu. Kont seni bekliyor."
+   },
+   "en": {
+    "q": "Would you be a guest at the castle by night?",
+    "a": "Jonathan was. The Count is waiting."
+   },
+   "uz": {
+    "q": "Qasrga tunda mehmon bo‘larmiding?",
+    "a": "Jonatan bo‘ldi. Graf seni kutmoqda."
+   }
+  },
+  "frankenstein": {
+   "tr": {
+    "q": "Asıl canavar kim?",
+    "a": "Yaratılan mı, yaratan mı?"
+   },
+   "en": {
+    "q": "Who is the real monster?",
+    "a": "The created, or the creator?"
+   },
+   "uz": {
+    "q": "Asl maxluq kim?",
+    "a": "Yaratilganmi yoki yaratganmi?"
+   }
+  },
+  "dorian-gray": {
+   "tr": {
+    "q": "Hiç yaşlanmasaydın?",
+    "a": "Dorian yaşlanmadı. Portresi yaşlandı."
+   },
+   "en": {
+    "q": "What if you never grew old?",
+    "a": "Dorian didn’t. His portrait did."
+   },
+   "uz": {
+    "q": "Hech qachon qarimasang-chi?",
+    "a": "Dorian qarimadi. Uning portreti qaridi."
+   }
+  },
+  "gatsby": {
+   "tr": {
+    "q": "Karşı kıyıdaki yeşil ışık…",
+    "a": "Gatsby her gece ona bakıyordu."
+   },
+   "en": {
+    "q": "The green light across the bay…",
+    "a": "Gatsby looked at it every night."
+   },
+   "uz": {
+    "q": "Qarshi qirg‘oqdagi yashil chiroq…",
+    "a": "Getsbi har kecha unga qarardi."
+   }
+  },
+  "pride-prejudice": {
+   "tr": {
+    "q": "İlk izlenim her zaman doğru mu?",
+    "a": "Elizabeth de öyle sanıyordu."
+   },
+   "en": {
+    "q": "Are first impressions always right?",
+    "a": "Elizabeth thought so too."
+   },
+   "uz": {
+    "q": "Birinchi taassurot doim to‘g‘rimi?",
+    "a": "Elizabet ham shunday deb o‘ylardi."
+   }
+  },
+  "pride-and-prejudice": {
+   "tr": {
+    "q": "İlk izlenim her zaman doğru mu?",
+    "a": "Elizabeth de öyle sanıyordu."
+   },
+   "en": {
+    "q": "Are first impressions always right?",
+    "a": "Elizabeth thought so too."
+   },
+   "uz": {
+    "q": "Birinchi taassurot doim to‘g‘rimi?",
+    "a": "Elizabet ham shunday deb o‘ylardi."
+   }
+  },
+  "metamorphosis": {
+   "tr": {
+    "q": "Bir sabah uyandın ve…",
+    "a": "Gregor Samsa artık bir böcekti."
+   },
+   "en": {
+    "q": "One morning you wake up and…",
+    "a": "Gregor Samsa was now an insect."
+   },
+   "uz": {
+    "q": "Bir kuni ertalab uyg‘onding va…",
+    "a": "Gregor Samsa endi hasharot edi."
+   }
+  },
+  "jane-eyre": {
+   "tr": {
+    "q": "Thornfield’ın çatı katında ne var?",
+    "a": "Jane öğrenecek. Sen de."
+   },
+   "en": {
+    "q": "What is in Thornfield’s attic?",
+    "a": "Jane will find out. So will you."
+   },
+   "uz": {
+    "q": "Tornfildning chordog‘ida nima bor?",
+    "a": "Jeyn bilib oladi. Sen ham."
+   }
+  },
+  "christmas-carol": {
+   "tr": {
+    "q": "Bir gecede üç hayalet…",
+    "a": "Ve en cimri adam değişebilir mi?"
+   },
+   "en": {
+    "q": "Three ghosts in one night…",
+    "a": "Can the meanest man change?"
+   },
+   "uz": {
+    "q": "Bir kechada uchta arvoh…",
+    "a": "Eng xasis odam o‘zgara oladimi?"
+   }
+  },
+  "crime-and-punishment": {
+   "tr": {
+    "q": "Suçu işledin. Peki ya vicdanın?",
+    "a": "Raskolnikov’un en büyük cezası kendisi."
+   },
+   "en": {
+    "q": "You committed the crime. And your conscience?",
+    "a": "Raskolnikov’s worst punishment is himself."
+   },
+   "uz": {
+    "q": "Jinoyatni qilding. Vijdoning-chi?",
+    "a": "Raskolnikovning eng og‘ir jazosi — o‘zi."
+   }
+  },
+  "time-machine": {
+   "tr": {
+    "q": "800 bin yıl sonrasını görmek ister misin?",
+    "a": "Zaman Yolcusu gördü. Ve geri döndü."
+   },
+   "en": {
+    "q": "Want to see 800,000 years ahead?",
+    "a": "The Time Traveller did. And came back."
+   },
+   "uz": {
+    "q": "800 ming yil keyingi dunyoni ko‘rishni xohlaysanmi?",
+    "a": "Vaqt sayyohi ko‘rdi. Va qaytib keldi."
+   }
+  },
+  "jekyll-hyde": {
+   "tr": {
+    "q": "Herkesin içinde bir Hyde var mı?",
+    "a": "Dr. Jekyll bunu bir iksirle öğrendi."
+   },
+   "en": {
+    "q": "Is there a Hyde in all of us?",
+    "a": "Dr Jekyll found out with a potion."
+   },
+   "uz": {
+    "q": "Har birimizning ichimizda Xayd bormi?",
+    "a": "Doktor Jekill buni bir ichimlik bilan bildi."
+   }
+  },
+  "wuthering-heights": {
+   "tr": {
+    "q": "Aşk ile intikam arasındaki çizgi…",
+    "a": "Rüzgârlı tepede bulanıklaşıyor."
+   },
+   "en": {
+    "q": "The line between love and revenge…",
+    "a": "blurs on the windy heights."
+   },
+   "uz": {
+    "q": "Muhabbat va qasos orasidagi chiziq…",
+    "a": "shamolli tepalikda yo‘qoladi."
+   }
+  }
+ },
+ "genre": {
+  "roman": [
+   {
+    "tr": {
+     "q": "Bu nasıl bir kitap?",
+     "a": "Kitap değil, bir hayat."
+    },
+    "en": {
+     "q": "What kind of book is this?",
+     "a": "Not a book. A whole life."
+    },
+    "uz": {
+     "q": "Bu qanday kitob o‘zi?",
+     "a": "U kitob emas, balki bir olam."
+    }
+   },
+   {
+    "tr": {
+     "q": "Bir gecede biter mi?",
+     "a": "Başlarsan, bitirmeden uyuyamazsın."
+    },
+    "en": {
+     "q": "Can you finish it in one night?",
+     "a": "Once you start, you won’t sleep until you do."
+    },
+    "uz": {
+     "q": "Bir kechada tugaydimi?",
+     "a": "Boshlasang, tugatmaguncha uxlay olmaysan."
+    }
+   }
+  ],
+  "polisiye": [
+   {
+    "tr": {
+     "q": "Katil kim?",
+     "a": "Son sayfaya kadar tahmin edemeyeceksin."
+    },
+    "en": {
+     "q": "Who did it?",
+     "a": "You won’t guess until the last page."
+    },
+    "uz": {
+     "q": "Qotil kim?",
+     "a": "Oxirgi sahifagacha topa olmaysan."
+    }
+   },
+   {
+    "tr": {
+     "q": "İpuçları ortada…",
+     "a": "Ama sadece dikkatli olan görür."
+    },
+    "en": {
+     "q": "The clues are right there…",
+     "a": "But only the careful see them."
+    },
+    "uz": {
+     "q": "Izlar ko‘z oldida…",
+     "a": "Lekin faqat diqqatli odam ko‘radi."
+    }
+   }
+  ],
+  "klasik": [
+   {
+    "tr": {
+     "q": "Neden herkes bu kitabı okumuş?",
+     "a": "Dinleyince anlayacaksın."
+    },
+    "en": {
+     "q": "Why has everyone read this book?",
+     "a": "Listen, and you’ll understand."
+    },
+    "uz": {
+     "q": "Nega hamma bu kitobni o‘qigan?",
+     "a": "Tinglasang, tushunasan."
+    }
+   }
+  ],
+  "oyku": [
+   {
+    "tr": {
+     "q": "Vaktin mi az?",
+     "a": "Bir hikâye, bir çay süresi."
+    },
+    "en": {
+     "q": "Short on time?",
+     "a": "One story, one cup of tea."
+    },
+    "uz": {
+     "q": "Vaqting kammi?",
+     "a": "Bir hikoya — bir piyola choy muddati."
+    }
+   }
+  ],
+  "siir": [
+   {
+    "tr": {
+     "q": "Kelimeler bu kadar güzel olabilir mi?",
+     "a": "Gözlerini kapat ve dinle."
+    },
+    "en": {
+     "q": "Can words really be this beautiful?",
+     "a": "Close your eyes and listen."
+    },
+    "uz": {
+     "q": "So‘zlar shunchalik go‘zal bo‘ladimi?",
+     "a": "Ko‘zingni yum va tingla."
+    }
+   }
+  ],
+  "felsefe": [
+   {
+    "tr": {
+     "q": "Hayatın anlamı ne?",
+     "a": "Bu kitap cevap vermiyor. Soruyu değiştiriyor."
+    },
+    "en": {
+     "q": "What is the meaning of life?",
+     "a": "This book doesn’t answer. It changes the question."
+    },
+    "uz": {
+     "q": "Hayotning ma’nosi nima?",
+     "a": "Bu kitob javob bermaydi. Savolni o‘zgartiradi."
+    }
+   }
+  ],
+  "fantastik": [
+   {
+    "tr": {
+     "q": "Başka bir dünyaya hazır mısın?",
+     "a": "Kapı bu kitabın ilk sayfası."
+    },
+    "en": {
+     "q": "Ready for another world?",
+     "a": "The door is the first page."
+    },
+    "uz": {
+     "q": "Boshqa bir olamga tayyormisan?",
+     "a": "Eshik — shu kitobning birinchi sahifasi."
+    }
+   }
+  ],
+  "bilimkurgu": [
+   {
+    "tr": {
+     "q": "Gelecek nasıl olacak?",
+     "a": "Bu yazar yüz yıl önce tahmin etti."
+    },
+    "en": {
+     "q": "What will the future be like?",
+     "a": "This author guessed it a century ago."
+    },
+    "uz": {
+     "q": "Kelajak qanday bo‘ladi?",
+     "a": "Bu muallif buni yuz yil oldin taxmin qilgan."
+    }
+   }
+  ],
+  "tiyatro": [
+   {
+    "tr": {
+     "q": "Perde açılıyor…",
+     "a": "En ön sıra senin."
+    },
+    "en": {
+     "q": "The curtain rises…",
+     "a": "The front row is yours."
+    },
+    "uz": {
+     "q": "Parda ochilmoqda…",
+     "a": "Eng oldingi qator seniki."
+    }
+   }
+  ],
+  "tarih": [
+   {
+    "tr": {
+     "q": "Geçmişte gerçekten ne oldu?",
+     "a": "Ders kitaplarında yazmayanlar burada."
+    },
+    "en": {
+     "q": "What really happened back then?",
+     "a": "What the textbooks left out is here."
+    },
+    "uz": {
+     "q": "O‘tmishda aslida nima bo‘lgan?",
+     "a": "Darsliklarda yozilmaganlar shu yerda."
+    }
+   }
+  ],
+  "kisisel": [
+   {
+    "tr": {
+     "q": "Küçük bir değişiklik yeter mi?",
+     "a": "Bazen tek bir fikir her şeyi değiştirir."
+    },
+    "en": {
+     "q": "Is one small change enough?",
+     "a": "Sometimes one idea changes everything."
+    },
+    "uz": {
+     "q": "Kichik bir o‘zgarish yetadimi?",
+     "a": "Ba’zan bitta g‘oya hammasini o‘zgartiradi."
+    }
+   }
+  ],
+  "is": [
+   {
+    "tr": {
+     "q": "Kazananlar neyi farklı yapıyor?",
+     "a": "Cevap bu sayfalarda."
+    },
+    "en": {
+     "q": "What do winners do differently?",
+     "a": "The answer is in these pages."
+    },
+    "uz": {
+     "q": "G‘oliblar nimani boshqacha qiladi?",
+     "a": "Javob shu sahifalarda."
+    }
+   }
+  ]
+ }
+}
