@@ -1,114 +1,139 @@
-# [Uygulama Adı] — Sesli kitap ve e-kitap uygulaması
+# Fısıltı — Audiobooks & E-books
 
-Expo (React Native) ile yazıldı. iOS ve Android'de telefon ve tablette çalışır.
+Fısıltı ("whisper" in Turkish) is a subscription app that brings world classics together as **both audiobooks and e-books** in one place. You can listen on the go, switch to reading at the same spot, save quotes, and pick up exactly where you left off. Every book is available in five languages.
 
-- **Arayüz dili:** Türkçe (ana dil), English, Oʻzbekcha
-- **Kitap dilleri:** Her kitap 5 dilde: Türkçe, English, Oʻzbekcha, العربية, Español
+**Live web version:** https://kitap-app.expo.app
 
-## Çalıştırma
+Built with Expo (React Native), it runs on iOS and Android phones and tablets, and on the web. Purchases, downloads and reminders work only on mobile.
+
+---
+
+## Features
+
+### Listening
+- AI-narrated audiobooks with a choice of narrators
+- Playback speed control and a sleep timer
+- Background playback with lock-screen and headphone controls
+- Offline downloads
+
+### Reading
+- Day, sepia and night themes, with adjustable font size
+- Read-along text that follows the narration
+- Save quotes with notes, organize them into collections and share them as image cards
+- Right-to-left layout for Arabic
+
+### Five languages
+- **Book languages:** Türkçe, English, Oʻzbekcha, العربية, Español
+- **Interface languages:** Türkçe (default), English, Oʻzbekcha
+- Search across all five languages, 11 categories
+
+### Habits & progress
+- Daily goals and streaks, yearly goal, statistics and badges
+- A "FINISHED" stamp when you complete a book
+- Weekly summary, reminders and sync across devices
+
+### Family & kids
+- Family plan with up to 3 adult profiles. A kids profile is free on every plan
+- PIN-protected kids mode with age-appropriate tales, read-together mode, bedtime story time and badges
+- No purchases or external links inside kids mode
+
+### Subscription
+- Monthly, yearly and family plans with a 7-day free trial
+- The first chapter of every book is free
+
+### Account & privacy
+- Google sign-in (no passwords). Demo mode works without a backend
+- In-app account deletion
+- No ads, no tracking
+
+---
+
+## Tech stack
+
+| Layer | Technology |
+|---|---|
+| App | [Expo](https://expo.dev) SDK 58, React Native 0.88, React 19, TypeScript |
+| Navigation | Expo Router (file-based routing) |
+| State | Zustand, AsyncStorage, Expo SecureStore (Keychain / Keystore) |
+| Media | expo-audio, expo-video, expo-file-system, react-native-svg |
+| Backend | [Supabase](https://supabase.com): Postgres with Row Level Security, Auth (Google OAuth, PKCE), Storage, Edge Functions (Deno) |
+| Payments | [RevenueCat](https://www.revenuecat.com) (App Store and Google Play). Subscriptions are written only by a server webhook |
+| Email | [Resend](https://resend.com) (birthday emails sent by a scheduled Edge Function) |
+| Narration | AI text-to-speech: Google Chirp 3 HD / Gemini, Azure Speech (Uzbek), ElevenLabs |
+| Build & hosting | EAS Build, EAS Hosting for the web version |
+| Testing | PGlite-based database security tests (`npm run test:db`) |
+
+---
+
+## Getting started
 
 ```bash
 npm install
 npx expo start
 ```
 
-Telefonda **Expo Go** ile QR kodu okut veya bilgisayarda `w` tuşuna bas.
+Scan the QR code with **Expo Go**, or press `w` to open the web version.
 
-`.env` dosyası yoksa uygulama **demo modunda** çalışır. Bu modda Google girişi yerine demo hesap açılır ve veriler sadece cihazda kalır.
+Without a `.env` file the app runs in **demo mode**: a demo account is created instead of Google sign-in, and all data stays on the device.
 
----
+### Environment variables
 
-## Neler var
+Copy the example files and fill them in. Real `.env*` files are git-ignored and never committed.
 
-| Özellik | Dosya |
+| File | Used by | Contents |
+|---|---|---|
+| `.env.example` → `.env` | The app | Supabase URL and public (anon) key, RevenueCat public keys |
+| `.env.audio.example` → `.env.audio` | Narration scripts in `scripts/` | Supabase secret key, Azure, Gemini, Google TTS, OpenRouter, ElevenLabs keys |
+| `supabase/.env.example` → `supabase/.env` | Supabase Edge Functions | Cron secret, Resend, RevenueCat webhook secret, Google OAuth |
+
+Only the public Supabase anon key ships with the app. Secret keys are used only by server functions and local scripts.
+
+### Useful scripts
+
+| Command | Description |
 |---|---|
-| Karşılama + arayüz dili seçimi | `src/app/welcome.tsx` |
-| Kayıt: Google ile giriş, fotoğraf, ad, doğum günü (13 yaş kontrolü), ilgi alanları | `src/app/signup.tsx` |
-| Ana sayfa: seri, hedef, devam et, kategoriler, **Çocuk modu kartı** | `src/app/(tabs)/index.tsx` |
-| Keşfet: 5 dilde arama, 11 kategori | `src/app/(tabs)/explore.tsx` |
-| Kitap detayı: 3D açılan kitap, 5 okuma dili, anlatıcı, kilitli bölümler | `src/app/book/[id].tsx` |
-| Oynatıcı + uyku zamanlayıcısı | `src/app/player.tsx` |
-| Okuyucu + alıntı kaydet (bölüm/sayfa, not, koleksiyon), Arapça sağdan sola | `src/app/reader/[id].tsx` |
-| Alıntılarım (koleksiyonlar) | `src/app/quotes.tsx` |
-| Abonelik: aylık / yıllık / aile, **7 gün deneme** | `src/app/paywall.tsx` |
-| Profil: fotoğraf değiştir, dil, haftalık özet, çıkış, hesabı sil | `src/app/(tabs)/profile.tsx` |
-| Profiller: çocuk profili her planda ücretsiz, ek yetişkin profili Aile planı ister | `src/app/profiles.tsx` |
-| Çocuk modu + birlikte oku | `src/app/kids/` |
-| Çeviriler (3 dil) | `src/i18n/index.ts` |
-| Kitaplar (örnek içerik) | `src/data/books.ts` |
-
-**Çocuk modu nerede?** Ana sayfada aşağı kaydır, "Çocuk modu" kartına bas. Ya da Profil → Çocuk modu → Profil ekle → Çocuk.
+| `npm run web` | Start the web version |
+| `npm run typecheck` | TypeScript check |
+| `npm run lint` | Lint |
+| `npm run test:db` | Run database security (RLS) tests locally |
+| `npm run seed` | Generate seed SQL for the sample books |
+| `npm run audio` | Generate narration audio |
 
 ---
 
-## Güvenlik — neler yapıldı
+## Project structure
 
-| Tehdit | Önlem |
-|---|---|
-| Başkasının verisini okuma/değiştirme | Her tabloda **Row Level Security**. Herkes sadece kendi satırını görür. Testlerle doğrulandı (`npm run test:db`) |
-| Kendine bedava abonelik verme | Abonelik tablosuna uygulama **yazamaz**. Sadece RevenueCat webhook'u (sunucu) yazar. Kilitli bölümler veritabanı seviyesinde kilitli |
-| Şifre çalınması | Şifre yok, Google ile giriş. **PKCE** akışı kullanılıyor |
-| Telefondaki oturumun çalınması | Oturum anahtarları iOS Keychain / Android Keystore'da (şifreli kasa) |
-| Gizli anahtarın sızması | Uygulamada sadece herkese açık "anon" anahtarı var. `service_role` sadece sunucu fonksiyonlarında. `.env` dosyaları GitHub'a gitmez |
-| Sahte e-posta yazma | E-posta adresi veritabanında her zaman Google'dan gelen gerçek adresle değiştirilir |
-| Başkasının fotoğrafını değiştirme | Herkes sadece kendi klasörüne yükleyebilir, en fazla 2 MB, sadece resim |
-| Çocuğun PIN'i tahmin etmesi | PIN düz metin değil, **tuzlanmış SHA-256** olarak saklanıyor. 5 yanlış denemeden sonra 30 sn, sonra 60 sn… bekleme |
-| 13 yaş altı hesap | Hem uygulama hem veritabanı reddeder (KVKK/COPPA). Çocuklar ebeveyn hesabındaki çocuk profilini kullanır |
-| Webhook/cron sahteciliği | Gizli anahtar sabit sürede karşılaştırılıyor, 24 karakterden kısa anahtarla fonksiyon çalışmıyor |
-| Hesap silme hakkı | "Hesabımı sil" tüm veriyi kalıcı siler (App Store zorunluluğu) |
+```
+src/
+  app/          Screens (Expo Router)
+  components/   UI components
+  lib/          Supabase, audio, purchases, pricing
+  store/        App state (Zustand)
+  theme/        Colors, typography, spacing
+  i18n/         Interface translations
+  data/         Sample books and legal texts
+supabase/
+  migrations/   Database schema and security policies
+  functions/    Edge Functions (birthday-emails, delete-account, revenuecat-webhook)
+  tests/        Database security tests
+scripts/        Narration and content tools
+content/        Book source files
+legal-site/     Privacy policy and terms pages
+store/          App Store / Google Play listing assets
+```
 
 ---
 
-## 2. aşama: Sunucuyu bağlama (Supabase)
+## Security highlights
 
-Bunu bir kere yapman yeterli. Hepsi ücretsiz planlarda başlar.
-
-### 1. Supabase projesi
-1. https://supabase.com adresinde hesap aç ve yeni bir proje oluştur (bölge: Frankfurt).
-2. **Project Settings → API** bölümünden `Project URL` ve `anon public` anahtarını kopyala.
-3. Proje klasöründe `.env.example` dosyasının adını `.env` yap ve iki değeri yapıştır.
-
-### 2. Veritabanı
-```bash
-npx supabase login
-npx supabase link --project-ref PROJE_KODUN
-npm run test:db                 # önce bilgisayarında güvenlik testleri
-npx supabase db push            # tabloları ve güvenlik kurallarını yükler
-```
-Örnek kitapları yüklemek için Supabase panelinde **SQL Editor**'ü aç, `supabase/seed.sql` içeriğini yapıştır ve **Run**'a bas.
-
-### 3. Google ile giriş
-1. https://console.cloud.google.com adresinde **APIs & Services → Credentials → OAuth client ID → Web application** oluştur.
-2. "Authorized redirect URIs" kısmına şunu ekle: `https://PROJE_KODUN.supabase.co/auth/v1/callback`
-3. Supabase paneli → **Authentication → Providers → Google** → Client ID ve Secret'ı yapıştır, aç.
-4. **Authentication → URL Configuration → Redirect URLs** kısmına `kitapapp://auth/callback` ekle. Expo Go ile denerken `exp://**` adresini de ekle.
-
-### 4. Doğum günü e-postası
-1. https://resend.com adresinde hesap aç, alan adını doğrula ve bir API anahtarı al.
-2. `supabase/.env.example` dosyasını `supabase/.env` olarak kopyala ve doldur.
-3. Şu komutları çalıştır:
-```bash
-npx supabase secrets set --env-file supabase/.env
-npx supabase functions deploy birthday-emails
-npx supabase functions deploy delete-account
-npx supabase functions deploy revenuecat-webhook
-```
-4. Supabase paneli → **SQL Editor**'de bir kere şunu çalıştır (zamanlayıcı bu bilgileri okur):
-```sql
-select vault.create_secret('https://PROJE_KODUN.supabase.co', 'project_url');
-select vault.create_secret('supabase/.env içindeki CRON_SECRET', 'cron_secret');
-```
-Bundan sonra her sabah 09:00'da (İstanbul) o gün doğum günü olanlara 3 dilde "İyi ki doğdun" e-postası gider. Aynı kişiye bir yılda tek e-posta gider.
-
-> E-posta neden Gmail'den değil de Resend'den? Gmail hesabından toplu otomatik e-posta göndermek Google kurallarına aykırı, hesap kapanır ve e-postalar spama düşer. Resend kendi alan adınla gönderir ve e-posta kullanıcının Gmail kutusuna düzgünce ulaşır.
+- Row Level Security on every table. Users can only read and change their own data
+- The app cannot grant itself a subscription. Only the RevenueCat webhook writes subscriptions, and locked chapters are enforced in the database
+- Session tokens are stored in the iOS Keychain / Android Keystore
+- Kids-mode PINs are stored as salted SHA-256 hashes, with back-off after failed attempts
+- Accounts under 13 are rejected by both the app and the database
 
 ---
 
-## Hâlâ GEÇİCİ olanlar (kodda `GEÇİCİ` diye işaretli)
+## License
 
-- **Ses:** İlerleme sanal sayılıyor. Sıradaki adım: `expo-audio` ve yapay zeka seslendirmesi.
-- **Ödeme:** RevenueCat bağlanacak. Sunucu tarafı (`revenuecat-webhook`) hazır, uygulama tarafı kaldı.
-- **Fiyatlar:** `src/app/paywall.tsx` dosyasında `[FİYAT]` yazıyor.
-- **Admin paneli:** Kitapları web'den yüklemek için yapılacak.
-
-Test için: Profil → "Uygulamayı sıfırla" (demo modunda).
+MIT. See [LICENSE](LICENSE).
